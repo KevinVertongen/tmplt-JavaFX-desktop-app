@@ -3,6 +3,7 @@
 * Java 25 LTS
 * JavaFX 26.0.1
 * Spring Boot 4.1.0
+* H2 file database
 
 ## Profiles
 
