@@ -8,6 +8,6 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-gradle-plugin:4.1.0")
+    implementation("org.springframework.boot:spring-boot-gradle-plugin:4.2.1")
     implementation("org.openjfx:javafx-plugin:0.1.0")
 }
