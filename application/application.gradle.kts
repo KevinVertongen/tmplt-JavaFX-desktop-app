@@ -35,6 +35,7 @@ val projectPropertiesProvider = providers.provider {
 }
 
 tasks.named<ProcessResources>("processResources") {
+    inputs.properties(projectPropertiesProvider.get()) // rerun when the version changes
     filesMatching("application.yaml") {
         expand(projectPropertiesProvider.get())
     }
@@ -46,4 +47,14 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     runtimeOnly("com.h2database:h2")
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+}
+
+// Tests run headless by default; use -PglassPlatform=native to see the real window
+tasks.named<Test>("test") {
+    val glassPlatform = providers.gradleProperty("glassPlatform").getOrElse("headless")
+    if (glassPlatform != "native") {
+        systemProperty("glass.platform", glassPlatform)
+        systemProperty("prism.order", "sw")
+    }
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
